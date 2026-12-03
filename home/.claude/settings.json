@@ -96,6 +96,7 @@
     }
   },
   "tui": "fullscreen",
+  "idleCompaction": false,
   "skipDangerousModePermissionPrompt": true,
   "editorMode": "vim"
 }
