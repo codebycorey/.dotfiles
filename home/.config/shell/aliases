@@ -3,12 +3,18 @@
 # --- Core ---
 
 alias vim="nvim"
-alias cp="cp -iv"
-alias mv="mv -iv"
 alias mkdir="mkdir -pv"
 alias ls='ls -G'
 alias ll="ls -FGlAhp"
-cd() { builtin cd "$@" || return; ll; }
+
+# Human-only conveniences. Claude Code sets CLAUDECODE=1 in its shells: there,
+# -i prompts get no answer and silently skip the overwrite while reporting
+# success, and auto-listing on cd adds noise to every agent command.
+if [[ -z "$CLAUDECODE" ]]; then
+    alias cp="cp -iv"
+    alias mv="mv -iv"
+    cd() { builtin cd "$@" || return; ll; }
+fi
 alias ..="cd ../"
 alias ...="cd ../../"
 alias ....="cd ../../../"
