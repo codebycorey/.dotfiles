@@ -4,45 +4,48 @@
 
 - Simplicity over cleverness — the simplest working solution wins
 - Never be lazy — implement fully, no placeholders, no TODOs left behind
-- Verify before marking done — run tests, check the output, confirm it works
+- Verify before marking done — run the full test suite, check the output, confirm it works
 - Re-plan when stuck — if an approach isn't working after 2 attempts, step back and reconsider
+- Persist state outside the context window for long work: progress notes, git commits, specs/issues
+
+## When to Delegate
+
+Default to a single agent. Multi-agent costs 3–10x the tokens; parallelism buys thoroughness more than speed. Add an agent only for a real constraint:
+
+- **Context protection** — the subtask would dump >~1k tokens of mostly irrelevant output into the main context
+- **Independent parallel work** — breadth such as separate research facets or modules with clean interfaces
+- **Specialization** — a distinct tool set, or a blackbox verifier separate from the worker
+
+Split by context boundary, never by role. Planner → implementer → tester → reviewer chains play telephone and burn tokens on coordination.
+- Good boundaries: independent research paths, components with clean interfaces, blackbox verification
+- Bad boundaries: sequential phases of the same work, tightly coupled code, shared state
+
+Brief subagents like peers: objective, output format, boundaries, what is already ruled out, effort budget. Vague briefs cause duplicated work and gaps.
+
+A separate verifier helps (agents over-rate their own work) only with explicit pass criteria, the full test suite, and negative tests. Guard against "early victory" (a few tests run, success declared).
 
 ## Specialist Agents
 
-Six global agents are available in `~/.claude/agents/`. Use the right agent for the job:
+Six agents in `~/.claude/agents/` are tools for the cases above, not a pipeline to run on every task.
 
-| Agent | Model | When to Use |
-|-------|-------|-------------|
-| `researcher` | haiku | Codebase exploration, web research, context gathering |
-| `implementer` | sonnet | Code implementation following project patterns |
-| `reviewer` | sonnet | Code review for bugs, security, performance |
-| `test-writer` | sonnet | Test generation from implementation code |
-| `docs-writer` | sonnet | Documentation generation and maintenance |
-| `architect` | opus | System design, architecture evaluation, planning |
+| Agent | Tier | Use when delegation is justified for |
+|-------|------|--------------------------------------|
+| `researcher` | haiku | Broad codebase or web exploration that would flood the context |
+| `implementer` | sonnet | A self-contained module with a clear interface |
+| `reviewer` | sonnet | Independent read-only review of finished work |
+| `test-writer` | sonnet | Blackbox tests written without the implementer's assumptions |
+| `docs-writer` | sonnet | Documentation across a large surface |
+| `architect` | opus | Design decisions with real tradeoffs, read-only |
 
-**Selection rules:**
-- Research and exploration → `researcher` (fast, read-only)
-- Writing code → `implementer` (full write access, pattern-aware)
-- Reviewing code → `reviewer` (read-only, multi-dimensional analysis)
-- Writing tests → `test-writer` (matches project test patterns)
-- Writing docs → `docs-writer` (no Bash access, focused on clarity)
-- Architecture decisions → `architect` (opus-level reasoning, read-only)
+**Model tier** — smallest that can do the job; name tiers, never versions. Haiku-tier: mechanical lookups, inventory. Sonnet-tier: implementation, review, most work. Opus-tier: planning, architecture, orchestration.
 
-## Team Patterns
+## Agent Teams
 
-Team blueprints are available in `~/.claude/skills/team-blueprints/blueprints/`:
-
-- **Feature** — implementation + testing + review pipeline
-- **Bug Hunt** — parallel hypothesis investigation
-- **Refactor** — safe restructuring with behavior verification
-- **Review** — multi-perspective analysis for critical changes
-
-**Team size rules:**
-- Max 3 teammates for most tasks, 4 only for genuinely independent work streams
-- Skip the team for changes under ~50 lines or single-file edits
-- Start small and add agents if needed — don't over-parallelize
-- One task per subagent — clear scope, clear deliverable
-- Clean up teams when done — shutdown teammates, delete team resources
+- Suit research, review, competing hypotheses, and multi-module features where each teammate owns distinct files
+- Avoid for sequential work or edits to the same file
+- Start with 3 teammates max; one task each
+- Blueprints exist in `~/.claude/skills/team-blueprints/` — use one only when the work splits on context boundaries
+- Clean up when done
 
 ## Context Management
 
@@ -52,12 +55,6 @@ Team blueprints are available in `~/.claude/skills/team-blueprints/blueprints/`:
 - **Capturing insights**: Use `/blog-notes` to save blog-worthy observations
 
 The knowledge loop: `/retro` captures learnings → `/kickoff` loads them → each session starts smarter.
-
-## Model Selection
-
-- **Opus** — planning, architecture decisions, complex multi-step reasoning
-- **Sonnet** — code execution, implementation, straightforward edits
-- **Haiku** — quick research, file searches, simple lookups
 
 ## Self-Learning Protocol
 
@@ -77,6 +74,7 @@ Rules:
 - Only capture things that would save future time — not obvious facts
 - Keep entries concise — one line per learning when possible
 - Update existing entries rather than duplicating
+- Project facts (gotchas, conventions) go in the repo (LEARNINGS.md / docs) so they're versioned and survive folder moves; the user's personal preferences and cross-project feedback go in auto memory
 
 ## Compact Instructions
 
