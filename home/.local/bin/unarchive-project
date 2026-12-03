@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 set -e
 
-PROJECTS_DIR="$HOME/projects/personal"
+PROJECTS_DIR="$HOME/projects"
 ARCHIVE_DIR="$HOME/archives"
 
 if [[ -z "$1" ]]; then
     echo "Usage: unarchive-project <name>"
     echo ""
-    echo "Restores a project from ~/archives/ to ~/projects/personal/"
+    echo "Restores a project from ~/archives/ to ~/projects/"
     echo ""
     echo "Archived projects:"
     ls -1 "$ARCHIVE_DIR" 2>/dev/null | sed 's/^/  /'
@@ -25,11 +25,11 @@ if [[ ! -d "$ARCHIVE_PATH" ]]; then
     exit 1
 fi
 
-if [[ -d "$PROJECTS_DIR/$PROJECT_NAME" ]]; then
+if [[ -e "$PROJECTS_DIR/$PROJECT_NAME" ]]; then
     echo "Error: '$PROJECT_NAME' already exists in $PROJECTS_DIR"
     exit 1
 fi
 
 mkdir -p "$PROJECTS_DIR"
-mv "$ARCHIVE_PATH" "$PROJECTS_DIR/"
-echo "Restored: $PROJECT_NAME → ~/projects/personal/$PROJECT_NAME"
+mv "$ARCHIVE_PATH" "$PROJECTS_DIR/$PROJECT_NAME"
+echo "Restored: $PROJECT_NAME → ~/projects/$PROJECT_NAME"

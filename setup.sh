@@ -9,8 +9,8 @@ echo "OS Type: $OSTYPE"
 # Create main project directories
 echo "Setting up required folders..."
 mkdir -pv "$HOME/projects"
-mkdir -pv "$HOME/projects/personal"
-mkdir -pv "$HOME/projects/experiments"
+mkdir -pv "$HOME/projects/scratch"
+mkdir -pv "$HOME/src"
 mkdir -pv "$HOME/archives"
 mkdir -pv "$HOME/docs"
 

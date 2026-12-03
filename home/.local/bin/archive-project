@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 set -e
 
-PROJECTS_DIR="$HOME/projects/personal"
+PROJECTS_DIR="$HOME/projects"
 ARCHIVE_DIR="$HOME/archives"
 
 if [[ -z "$1" ]]; then
     echo "Usage: archive-project <name>"
     echo ""
-    echo "Moves a project from ~/projects/personal/ to ~/archives/"
+    echo "Moves a project from ~/projects/ to ~/archives/"
     echo "Kills any active tmux session for the project."
+    echo "Refuses to archive 'scratch' or to overwrite an existing archive."
     echo ""
     echo "Available projects:"
     ls -1 "$PROJECTS_DIR" 2>/dev/null | sed 's/^/  /'
@@ -17,9 +18,21 @@ fi
 
 PROJECT_NAME="$1"
 PROJECT_PATH="$PROJECTS_DIR/$PROJECT_NAME"
+ARCHIVE_PATH="$ARCHIVE_DIR/$PROJECT_NAME"
+
+# scratch holds throwaway files and is not a project
+if [[ "$PROJECT_NAME" == "scratch" ]]; then
+    echo "Error: 'scratch' is not a project and cannot be archived"
+    exit 1
+fi
 
 if [[ ! -d "$PROJECT_PATH" ]]; then
     echo "Error: project '$PROJECT_NAME' not found in $PROJECTS_DIR"
+    exit 1
+fi
+
+if [[ -e "$ARCHIVE_PATH" ]]; then
+    echo "Error: '$PROJECT_NAME' already exists in $ARCHIVE_DIR"
     exit 1
 fi
 
@@ -31,5 +44,5 @@ if tmux has-session -t "$session_name" 2>/dev/null; then
 fi
 
 mkdir -p "$ARCHIVE_DIR"
-mv "$PROJECT_PATH" "$ARCHIVE_DIR/"
+mv "$PROJECT_PATH" "$ARCHIVE_PATH"
 echo "Archived: $PROJECT_NAME → ~/archives/$PROJECT_NAME"

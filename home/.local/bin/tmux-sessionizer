@@ -9,6 +9,7 @@
 INCLUDE_PATHS=(
     "$HOME:1"                # All direct subdirs of $HOME
     "$HOME/projects:2"       # All projects from depth 1-2 (e.g., projects/companyX/projectX)
+    "$HOME/src:1"            # Third-party repos cloned for reference
     "$HOME/docs:1"           # All direct subdirs of docs
 )
 # Explicitly add any extra paths here (not found by the above rules)

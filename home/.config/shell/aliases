@@ -12,7 +12,7 @@ cd() { builtin cd "$@" || return; ll; }
 alias ..="cd ../"
 alias ...="cd ../../"
 alias ....="cd ../../../"
-alias proj="cd ~/projects/personal"
+alias proj="cd ~/projects"
 alias dots="cd ~/.dotfiles"
 alias c="clear"
 alias path="echo -e ${PATH}"
@@ -45,7 +45,7 @@ alias nrun="notify-run"
 # --- Functions ---
 
 np() {
-    local project_dir="$HOME/projects/personal/$1"
+    local project_dir="$HOME/projects/$1"
     if [[ -z "$1" ]]; then
         echo "Usage: np <project-name>"
         return 1
