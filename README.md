@@ -1,41 +1,24 @@
 # .dotfiles
 
-My backup and history for my dotfiles.
+My macOS dotfiles. Files in `home/` are symlinked into `$HOME` with [GNU Stow](https://www.gnu.org/software/stow/), so the repo is the source of truth across machines.
 
-Easily bootstrap a new machine to fix my needs which seem to be every changing.
-
-Git repository plus symlink make propagating dotfile changes across all machines simple.
-# GNU Stow
-
-Most of the dotfiles are symlinked using [GNU Stow](https://www.gnu.org/software/stow/)
-
-Install on `macOS` using `homebrew`
-```
-brew install stow
-```
-
-#### Commands:
-Install Dots repo with git:
-```
-curl -o- https://raw.githubusercontent.com/codebycorey/dotfiles/master/install.sh | bash
-```
-
-or directly use `git clone`
-```
-git clone git@github.com:codebycorey/dotfiles.git $HOME/.dotfiles
-```
-
-
-
-Once dotfiles is installed, you can install dots using either:
+## Install
 
 ```bash
-# initializing entire repo to environment
-./bootstrap.sh
+git clone git@github.com:codebycorey/dotfiles.git ~/.dotfiles
+cd ~/.dotfiles
 ```
+
+Then pick one:
 
 ```bash
-# Only symlink dots using stow
-./scripts/dots.sh
+./bootstrap.sh   # fresh machine: Xcode CLI tools, Homebrew, Brewfile, Rust, then setup.sh
+./setup.sh       # existing machine: folders, nvim config, macOS prefs, symlinks, git identity
+./dotfiles.sh    # symlinks only (needs stow: brew install stow)
 ```
 
+`dotfiles.sh` options: `--dry-run` (preview), `--clean` (remove symlinks), `--adopt` (take over existing files, then offer to restore repo versions).
+
+After adding a new file under `home/`, re-run `./dotfiles.sh` to link it.
+
+See [CLAUDE.md](CLAUDE.md) for repo layout and details.
