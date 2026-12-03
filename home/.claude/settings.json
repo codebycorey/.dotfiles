@@ -74,7 +74,6 @@
     "typescript-lsp@claude-plugins-official": true,
     "lua-lsp@claude-plugins-official": true,
     "context7@claude-plugins-official": true,
-    "ds@delta-spec": true,
     "plugin-dev@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {},
